@@ -1,5 +1,7 @@
 # vidor-wifinina-fast
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395242.svg)](https://doi.org/10.5281/zenodo.25395242)
+
 A faster WiFi driver for the **Arduino MKR Vidor 4000**: 8–13× shorter send and receive times for kilobyte-sized messages.
 
 On the Vidor, the SAMD21 does not reach the NINA-W102 WiFi module directly. Every SPI byte goes through an RPC to an SPI master inside the FPGA. The stock WiFiNINA driver makes one such RPC per byte (about 1.1 ms per byte) and polls for write completion every 100 ms. Users have reported the resulting slow WiFi since 2020 ([ArduinoCore-samd #518](https://github.com/arduino/ArduinoCore-samd/issues/518), [forum](https://forum.arduino.cc/t/652407)).
@@ -74,6 +76,10 @@ The bulk receive relies on the 2-byte offset of the factory bitstream, so it wil
 ## Citation
 
 If you use this driver, please cite: *Execution and Evaluation of ML-KEM on Arduino MKR VIDOR 4000*, DISTIL-IoT 2027 (to appear).
+
+## Acknowledgements
+
+This driver was developed with the help of Claude Opus 5.5 (Anthropic).
 
 ## License
 
